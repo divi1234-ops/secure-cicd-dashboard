@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Security Metrics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+  .card{border:1px solid #ddd;border-radius:8px;padding:1rem}
+  .card b{display:block;font-size:2rem}
+  table{width:100%;border-collapse:collapse;margin-top:.5rem}
+  th,td{text-align:left;padding:.4rem;border-bottom:1px solid #eee;font-size:.9rem}
+  .CRITICAL{color:#b00020;font-weight:600}.HIGH{color:#d9480f;font-weight:600}.MEDIUM{color:#b8860b}.LOW{color:#2b8a3e}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:700px){.cards,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Security Metrics Dashboard</h1>
+<div class="cards">
+  <div class="card">Open findings<b>{{ s.open }}</b></div>
+  <div class="card">Fixed findings<b>{{ s.fixed }}</b></div>
+  <div class="card">Mean time to remediate<b>{{ s.mttr_hours if s.mttr_hours is not none else "n/a" }}{% if s.mttr_hours is not none %} h{% endif %}</b></div>
+</div>
+<div class="row">
+  <div><h3>Open by severity</h3><canvas id="sev"></canvas></div>
+  <div><h3>Open findings per run</h3><canvas id="trend"></canvas></div>
+</div>
+<h3>Open findings</h3>
+<table>
+  <tr><th>Severity</th><th>Tool</th><th>Finding</th><th>First seen</th></tr>
+  {% for f in s.open_findings %}
+  <tr><td class="{{ f.severity }}">{{ f.severity }}</td><td>{{ f.tool }}</td><td>{{ f.title }}</td><td>{{ f.first_seen[:10] }}</td></tr>
+  {% else %}<tr><td colspan="4">No open findings.</td></tr>{% endfor %}
+</table>
+<script>
+const sev = {{ s.by_severity | tojson }};
+new Chart(document.getElementById('sev'), {type:'bar',
+  data:{labels:Object.keys(sev),datasets:[{data:Object.values(sev),backgroundColor:['#b00020','#d9480f','#e0a800','#2b8a3e']}]},
+  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+const runs = {{ s.runs | tojson }};
+new Chart(document.getElementById('trend'), {type:'line',
+  data:{labels:runs.map(r=>r.time.slice(5,10)+' '+r.commit),datasets:[{label:'Open',data:runs.map(r=>r.open),borderColor:'#d9480f',tension:.2}]},
+  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+</script>
+</body>
+</html>

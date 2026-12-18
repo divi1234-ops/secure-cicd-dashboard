@@ -1,0 +1,104 @@
+{
+  "findings": {
+    "1": {
+      "tool": "Bandit (SAST)",
+      "title": "B608: Possible SQL injection",
+      "severity": "MEDIUM",
+      "first_seen": "2026-12-12T02:26:42+00:00",
+      "last_seen": "2026-12-15T02:26:42+00:00",
+      "fixed_at": "2026-12-15T02:26:42+00:00"
+    },
+    "2": {
+      "tool": "Bandit (SAST)",
+      "title": "B201: Flask debug mode enabled",
+      "severity": "HIGH",
+      "first_seen": "2026-12-12T02:26:42+00:00",
+      "last_seen": "2026-12-14T02:26:42+00:00",
+      "fixed_at": "2026-12-14T02:26:42+00:00"
+    },
+    "3": {
+      "tool": "pip-audit (SCA)",
+      "title": "PYSEC-2023-62 in flask 2.0.1",
+      "severity": "HIGH",
+      "first_seen": "2026-12-12T02:26:42+00:00",
+      "last_seen": "2026-12-16T02:26:42+00:00",
+      "fixed_at": "2026-12-16T02:26:42+00:00"
+    },
+    "4": {
+      "tool": "Trivy (Container)",
+      "title": "CVE-2023-0001 in openssl",
+      "severity": "CRITICAL",
+      "first_seen": "2026-12-12T02:26:42+00:00",
+      "last_seen": "2026-12-18T02:26:42+00:00",
+      "fixed_at": null
+    },
+    "5": {
+      "tool": "Checkov (IaC)",
+      "title": "CKV_AWS_20: S3 bucket is public",
+      "severity": "HIGH",
+      "first_seen": "2026-12-12T02:26:42+00:00",
+      "last_seen": "2026-12-17T02:26:42+00:00",
+      "fixed_at": "2026-12-17T02:26:42+00:00"
+    },
+    "6": {
+      "tool": "Gitleaks (Secrets)",
+      "title": "AWS key in config.py",
+      "severity": "HIGH",
+      "first_seen": "2026-12-13T02:26:42+00:00",
+      "last_seen": "2026-12-13T14:26:42+00:00",
+      "fixed_at": "2026-12-13T14:26:42+00:00"
+    },
+    "7": {
+      "tool": "Trivy (Container)",
+      "title": "CVE-2024-0002 in libc",
+      "severity": "MEDIUM",
+      "first_seen": "2026-12-13T02:26:42+00:00",
+      "last_seen": "2026-12-18T02:26:42+00:00",
+      "fixed_at": null
+    }
+  },
+  "runs": [
+    {
+      "time": "2026-12-12T02:26:42+00:00",
+      "commit": "a1b2c0",
+      "open": 5,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-13T02:26:42+00:00",
+      "commit": "a1b2c1",
+      "open": 7,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-14T02:26:42+00:00",
+      "commit": "a1b2c2",
+      "open": 5,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-15T02:26:42+00:00",
+      "commit": "a1b2c3",
+      "open": 4,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-16T02:26:42+00:00",
+      "commit": "a1b2c4",
+      "open": 3,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-17T02:26:42+00:00",
+      "commit": "a1b2c5",
+      "open": 2,
+      "by_severity": {}
+    },
+    {
+      "time": "2026-12-18T02:26:42+00:00",
+      "commit": "a1b2c6",
+      "open": 2,
+      "by_severity": {}
+    }
+  ]
+}
